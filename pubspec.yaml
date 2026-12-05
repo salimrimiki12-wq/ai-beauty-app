@@ -1,23 +1,32 @@
-name: ai_beauty_app
-description: تطبيق تعديل الصور والعضلات والخلفيات بالذكاء الاصطناعي
-publish_to: 'none'
-version: 1.0.0+1
+name: Build Flutter App
 
-environment:
-  sdk: '>=3.0.0 <4.0.0'
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
 
-dependencies:
-  flutter:
-    sdk: flutter
-  image_picker: ^1.1.2
-  google_mlkit_selfie_segmentation: ^0.8.1
-  image: ^4.2.0
-  path_provider: ^2.1.3
-  gal: ^2.3.0
-
-dev_dependencies:
-  flutter_test:
-    sdk: flutter
-
-flutter:
-  uses-material-design: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+      - name: Generate Android Folder & Dependencies
+        run: |
+          flutter create --platforms=android --project-name ai_beauty_app --org com.salim.aibeauty .
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 21/g' android/app/build.gradle || true
+          sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 21/g' android/app/build.gradle || true
+          flutter pub get
+      - name: Build APK
+        run: flutter build apk --release
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release
+          path: build/app/outputs/flutter-apk/app-release.apk
