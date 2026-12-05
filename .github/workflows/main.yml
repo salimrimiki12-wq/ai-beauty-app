@@ -15,7 +15,9 @@ jobs:
           flutter-version: '3.24.0'
       - name: Generate Android Folder & Dependencies
         run: |
-          flutter create --platforms=android --org com.salim.aibeauty .
+          flutter create --platforms=android --project-name ai_beauty_app --org com.salim.aibeauty .
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 21/g' android/app/build.gradle || true
+          sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 21/g' android/app/build.gradle || true
           flutter pub get
       - name: Build APK
         run: flutter build apk --release
@@ -24,4 +26,3 @@ jobs:
         with:
           name: app-release
           path: build/app/outputs/flutter-apk/app-release.apk
-
