@@ -1,0 +1,25 @@
+name: ai_beauty_app
+description: تطبيق تعديل الصور والعضلات والخلفيات بالذكاء الاصطناعي
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  image_picker: ^1.1.2
+  google_mlkit_selfie_segmentation: ^0.9.0
+  google_mlkit_face_mesh_detection: ^0.2.0
+  google_mlkit_pose_detection: ^0.12.0
+  image: ^4.2.0
+  path_provider: ^2.1.3
+  gal: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
